@@ -73,11 +73,11 @@ function registerCustomer() {
   };
   
   customers.push(newCustomer);
-  saveCustomers();  // ⭐ SAVE TO LOCALSTORAGE
+  saveCustomers(); 
   
   msg.className = 'success';
   msg.innerHTML = 
-    '✅ Registration successful!<br>Account: <strong>' + accountNumber + '</strong><br>Name: <strong>' + firstName + ' ' + lastName + '</strong><br><button onclick="goToLoginAfterRegister()">Go to Login</button>';
+    'Registration successful!<br>Account: <strong>' + accountNumber + '</strong><br>Name: <strong>' + firstName + ' ' + lastName + '</strong><br><button onclick="goToLoginAfterRegister()">Go to Login</button>';
   
   // Clear form
   document.getElementById('regAadhar').value = '';
@@ -108,12 +108,12 @@ function loginCustomer() {
   if (currentCustomer) {
     loggedIn = true;
     msg.className = 'success';
-    msg.innerText = '✅ Login successful!';
+    msg.innerText = ' Login successful!';
     refreshHome();
     showPage('homePage');
   } else {
     msg.className = 'error';
-    msg.innerText = '❌ Invalid Account Number or Password.';
+    msg.innerText = ' Invalid Account Number or Password.';
   }
 }
 
@@ -158,7 +158,7 @@ function updateCustomer() {
   currentCustomer.address = document.getElementById('editAddress').value.trim();
   currentCustomer.contact = document.getElementById('editContact').value.trim();
   
-  saveCustomers();  // ⭐ SAVE UPDATES
+  saveCustomers(); 
   
   document.getElementById('editMessage').className = 'success';
   document.getElementById('editMessage').innerText = '✅ Profile updated successfully!';
@@ -173,14 +173,14 @@ function depositMoney() {
   msg.className = '';
   if (isNaN(amt) || amt <= 0) {
     msg.className = 'error';
-    msg.innerText = '❌ Enter valid amount.';
+    msg.innerText = ' Enter valid amount.';
     return;
   }
   
   currentCustomer.balance += amt;
-  saveCustomers();  // ⭐ SAVE BALANCE
+  saveCustomers();  
   msg.className = 'success';
-  msg.innerText = `✅ Deposited ₹${amt.toFixed(2)}. New Balance: ₹${currentCustomer.balance.toFixed(2)}`;
+  msg.innerText = `Deposited ₹${amt.toFixed(2)}. New Balance: ₹${currentCustomer.balance.toFixed(2)}`;
   document.getElementById('depositAmount').value = '';
   refreshHome();
 }
@@ -193,17 +193,17 @@ function withdrawMoney() {
   msg.className = '';
   if (isNaN(amt) || amt <= 0) {
     msg.className = 'error';
-    msg.innerText = '❌ Enter valid amount.';
+    msg.innerText = 'Enter valid amount.';
     return;
   }
   if (amt > currentCustomer.balance) {
     msg.className = 'error';
-    msg.innerText = '❌ Insufficient balance.';
+    msg.innerText = 'Insufficient balance.';
     return;
   }
   
   currentCustomer.balance -= amt;
-  saveCustomers();  // ⭐ SAVE BALANCE
+  saveCustomers();  
   msg.className = 'success';
   msg.innerText = `✅ Withdrawn ₹${amt.toFixed(2)}. New Balance: ₹${currentCustomer.balance.toFixed(2)}`;
   document.getElementById('withdrawAmount').value = '';
