@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Bank UI</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+<div class="top-links">
+    <a onclick="showPage('registerPage')">Register</a>
+    <a onclick="showPage('loginPage')">Login</a>
+  </div>
+
+  <!-- Registration Page - US020 -->
+  <div id="registerPage" class="page active">
+    <h2>Customer Registration</h2>
+    <div class="field">
+      <label for="regAadhar">Customer Aadhar Id</label>
+      <input id="regAadhar" maxlength="12" type="text">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="regFirstName">First Name (max 50)</label>
+        <input id="regFirstName" maxlength="50" type="text">
+      </div>
+      <div class="field">
+        <label for="regLastName">Last Name (max 50)</label>
+        <input id="regLastName" maxlength="50" type="text">
+      </div>
+    </div>
+    <div class="field">
+      <label for="regEmail">Email</label>
+      <input id="regEmail" type="email">
+    </div>
+    <div class="field">
+      <label for="regPassword">Password (max 30)</label>
+      <input id="regPassword" maxlength="30" type="password">
+    </div>
+    <div class="field">
+      <label for="regConfirmPassword">Confirm Password (max 30)</label>
+      <input id="regConfirmPassword" maxlength="30" type="password">
+    </div>
+    <div class="field">
+      <label for="regAddress">Address (street, city, max 100)</label>
+      <textarea id="regAddress" maxlength="100" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label for="regContact">Contact Number (max 10)</label>
+      <input id="regContact" maxlength="10" type="text">
+    </div>
+    <button onclick="registerCustomer()">Register</button>
+    <div id="registerMessage"></div>
+  </div>
+
+  <!-- Login Page - US021 -->
+  <div id="loginPage" class="page">
+    <h2>Customer Login</h2>
+    <div class="field">
+      <label for="loginAccountNumber">Customer Account Number</label>
+      <input id="loginAccountNumber" type="text">
+    </div>
+    <div class="field">
+      <label for="loginPassword">Password (max 30)</label>
+      <input id="loginPassword" maxlength="30" type="password">
+    </div>
+    <button onclick="loginCustomer()">Login</button>
+    <div id="loginMessage"></div>
+  </div>
+
+  <!-- Home Page after Login -->
+  <div id="homePage" class="page">
+    <h2>Home</h2>
+    <p>Welcome, <span id="homeCustomerName"></span></p>
+    <p>Account Number: <span id="homeAccountNumber"></span></p>
+    <p>Current Balance: ₹<span id="homeBalance"></span></p>
+
+    <button onclick="showPage('editPage')">Edit Details</button>
+    <button onclick="showPage('depositPage')">Deposit Money</button>
+    <button onclick="showPage('withdrawPage')">Withdraw Money</button>
+    <button onclick="logoutCustomer()">Logout</button>
+  </div>
+
+  <!-- Edit Details Page - US022 -->
+  <div id="editPage" class="page">
+    <h2>Edit Account Details</h2>
+    <div class="field">
+      <label for="editCustomerName">Customer Name</label>
+      <input id="editCustomerName" type="text">
+    </div>
+    <div class="field">
+      <label for="editAccountNumber">Account Number (read only)</label>
+      <input id="editAccountNumber" class="readonly" type="text" readonly>
+    </div>
+    <div class="field">
+      <label for="editAadhar">Aadhaar Card No.</label>
+      <input id="editAadhar" type="text">
+    </div>
+    <div class="field">
+      <label for="editPan">PAN Card No.</label>
+      <input id="editPan" type="text">
+    </div>
+    <div class="field">
+      <label for="editDob">Date Of Birth</label>
+      <input id="editDob" type="date">
+    </div>
+    <div class="field">
+      <label for="editGender">Gender</label>
+      <select id="editGender">
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="editMarital">Marital Status</label>
+      <select id="editMarital">
+        <option value="">Select</option>
+        <option>Single</option>
+        <option>Married</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="editEmail">Email</label>
+      <input id="editEmail" type="email">
+    </div>
+    <div class="field">
+      <label for="editAddress">Address</label>
+      <textarea id="editAddress" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label for="editContact">Contact Number</label>
+      <input id="editContact" type="text">
+    </div>
+    <button onclick="updateCustomer()">Update</button>
+    <button onclick="showPage('homePage')">Back to Home</button>
+    <div id="editMessage"></div>
+  </div>
+
+  <!-- Deposit Page - US023 -->
+  <div id="depositPage" class="page">
+    <h2>Deposit Money</h2>
+    <p>Account Number: <span id="depositAccountNumber"></span></p>
+    <div class="field">
+      <label for="depositAmount">Enter deposit amount</label>
+      <input id="depositAmount" type="number" min="1">
+    </div>
+    <button onclick="depositMoney()">Deposit</button>
+    <button onclick="showPage('homePage')">Back to Home</button>
+    <div id="depositMessage"></div>
+  </div>
+
+  <!-- Withdrawal Page - US024 -->
+  <div id="withdrawPage" class="page">
+    <h2>Withdraw Money</h2>
+    <p>Account Number: <span id="withdrawAccountNumber"></span></p>
+    <div class="field">
+      <label for="withdrawAmount">Enter withdrawal amount</label>
+      <input id="withdrawAmount" type="number" min="1">
+    </div>
+    <button onclick="withdrawMoney()">Withdraw</button>
+    <button onclick="showPage('homePage')">Back to Home</button>
+    <div id="withdrawMessage"></div>
+  </div>
+
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
